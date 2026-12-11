@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seakhay AI Tool - License Key Generator (Admin Panel)</title>
+    <link rel="icon" type="image/x-icon" href="logo.ico">
+    <link rel="icon" type="image/jpeg" href="Logo.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070b16;
+            --bg-card: rgba(15, 23, 42, 0.75);
+            --bg-card-hover: rgba(22, 33, 58, 0.85);
+            --border-card: rgba(255, 255, 255, 0.10);
+            --gold-primary: #f59e0b;
+            --gold-light: #fbbf24;
+            --gold-glow: #fde047;
+            --gold-dark: #b45309;
+            --accent-cyan: #38bdf8;
+            --accent-green: #4ade80;
+            --accent-red: #f87171;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.95) 0%, var(--bg-dark) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 820px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            object-fit: cover;
+            border: 2px solid rgba(56, 189, 248, 0.55);
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
+            margin: 0 auto 14px;
+            display: block;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.20), rgba(217, 119, 6, 0.10));
+            border: 1px solid rgba(245, 158, 11, 0.40);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 40%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid var(--border-card);
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.15));
+            border: 1px solid rgba(245, 158, 11, 0.50);
+            color: var(--gold-light);
+        }
+
+        /* Main Card */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .form-label span.hint {
+            color: var(--text-dim);
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(8, 14, 28, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 14.5px;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+            background: rgba(8, 14, 28, 0.95);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main);
+            padding: 0 16px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #334155;
+            border-color: var(--text-muted);
+        }
+
+        /* Preset Pills */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .preset-pill {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 10px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        .preset-pill:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .preset-pill.active {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.30), rgba(217, 119, 6, 0.20));
+            border-color: var(--gold-primary);
+            color: var(--gold-light);
+            font-weight: 700;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+        }
+
+        .preset-pill .title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .preset-pill .desc {
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .preset-pill.active .desc {
+            color: var(--gold-light);
+            opacity: 0.85;
+        }
+
+        /* Action Button */
+        .btn-generate {
+            width: 100%;
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+            border: 1px solid var(--gold-glow);
+            border-radius: 14px;
+            color: #1a1002;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 14px 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(245, 158, 11, 0.6);
+            background: linear-gradient(135deg, #fbbf24 0%, #fef08a 50%, #f59e0b 100%);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        /* Result Section */
+        .result-section {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+            display: none;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, rgba(24, 18, 6, 0.95), rgba(12, 10, 4, 0.98));
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .key-display {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-light);
+            word-break: break-all;
+            line-height: 1.5;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            margin-bottom: 16px;
+            user-select: all;
+        }
+
+        .key-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-copy {
+            flex: 1;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: 1px solid #34d399;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 700;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Summary Meta Details */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .meta-item .label {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .meta-item .value {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .meta-item .value.gold {
+            color: var(--gold-light);
+        }
+
+        /* History Table */
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .history-table th {
+            text-align: left;
+            padding: 10px 12px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-card);
+            font-weight: 600;
+        }
+
+        .history-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .history-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .btn-mini-copy {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-mini-copy:hover {
+            background: var(--gold-primary);
+            color: #000;
+            border-color: var(--gold-glow);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #10b981;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Secret Config Collapsible */
+        .config-toggle {
+            font-size: 12px;
+            color: var(--text-dim);
+            text-align: center;
+            margin-top: 18px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .config-box {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <img src="Logo.jpeg" alt="Seakhay AI Tool Logo" class="brand-logo" onerror="this.style.display='none'">
+            <div class="brand-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path>
+                </svg>
+                SEAKHAY AI TOOL • VIDEO EDITOR
+            </div>
+            <h1>ប្រព័ន្ធបង្កើត LICENSE KEY (ADMIN)</h1>
+            <p class="subtitle">បង្កើត និងគ្រប់គ្រង Activation Key ជូនអតិថិជន ដោយកំណត់ចំនួនថ្ងៃតាមតម្រូវការ មានសុវត្ថិភាពកម្រិត Cryptographic HMAC-SHA256 ដំណើរការ Offline 100%</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-gen-btn" onclick="switchTab('generator')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                បង្កើត Key ថ្មី (Generator)
+            </button>
+            <button class="tab-btn" id="tab-verify-btn" onclick="switchTab('verifier')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                ផ្ទៀងផ្ទាត់ Key (Verifier)
+            </button>
+            <button class="tab-btn" id="tab-history-btn" onclick="switchTab('history')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                ប្រវត្តិបង្កើត Key (History)
+            </button>
+        </div>
+
+        <!-- TAB 1: GENERATOR -->
+        <div id="tab-generator" class="card">
+            <!-- Client Name -->
+            <div class="form-group">
+                <label class="form-label">
+                    <span>👤 ឈ្មោះអតិថិជន (Client / User Name):</span>
+                    <span class="hint">ជម្រើសបន្ថែម</span>
+                </label>
+                <input type="text" id="client-name" class="form-control" placeholder="ឧទាហរណ៍៖ Seakhay Studio, Dara, VIP Member..." value="Seakhay Client">
+            </div>
+
+            <!-- Device ID Lock (Key 1 for 1 Device only) -->
+            <div class="form-group">
+                <label class="form-label">
+                    <span>💻 Device ID របស់ User (តម្រូវអោយបំពេញ - Key ១ ប្រើបានតែ ១ Device):</span>
+                    <span class="hint" style="color: #f87171; font-weight: 700;">* តម្រូវអោយមាន (Required)</span>
+                </label>
+                <div class="input-row">
+                    <input type="text" id="hwid-input" class="form-control" placeholder="បិទភ្ជាប់ Device ID របស់ User (ឧទាហរណ៍៖ SEAKHAY-XXXX-XXXX-XXXX-XXXX)" value="" style="font-family: monospace;">
+                    <button class="btn-secondary" onclick="pasteHwidFromClipboard()">📋 Paste Device ID</button>
+                </div>
+                <div style="font-size: 11.5px; color: var(--gold-light); margin-top: 6px;">
+                    ℹ️ សម្គាល់៖ Key នីមួយៗត្រូវបានចាក់សោតាម Device ID របស់កុំព្យូទ័រ (Key ១ អាចប្រើប្រាស់បានតែលើ ១ Device ប៉ុណ្ណោះ)។
+                </div>
+            </div>
+
+            <!-- Duration Selector -->
+            <div class="form-group">
+                <label class="form-label">
+                    <span>⏳ ចំនួនថ្ងៃកំណត់អោយប្រើប្រាស់ (Duration Days):</span>
+                    <span class="hint" id="selected-days-text">31 ថ្ងៃ (ប្រហែល 1 ខែ)</span>
+                </label>
+                <div class="preset-grid">
+                    <div class="preset-pill" onclick="selectPreset(3, this)">
+                        <div class="title">3 ថ្ងៃ</div>
+                        <div class="desc">Test Trial</div>
+                    </div>
+                    <div class="preset-pill" onclick="selectPreset(7, this)">
+                        <div class="title">7 ថ្ងៃ</div>
+                        <div class="desc">1 សប្តាហ៍</div>
+                    </div>
+                    <div class="preset-pill" onclick="selectPreset(15, this)">
+                        <div class="title">15 ថ្ងៃ</div>
+                        <div class="desc">កន្លះខែ</div>
+                    </div>
+                    <div class="preset-pill active" onclick="selectPreset(31, this)">
+                        <div class="title">31 ថ្ងៃ ⭐</div>
+                        <div class="desc">1 ខែពេញ</div>
+                    </div>
+                    <div class="preset-pill" onclick="selectPreset(60, this)">
+                        <div class="title">60 ថ្ងៃ</div>
+                        <div class="desc">2 ខែ</div>
+                    </div>
+                    <div class="preset-pill" onclick="selectPreset(90, this)">
+                        <div class="title">90 ថ្ងៃ</div>
+                        <div class="desc">3 ខែ</div>
+                    </div>
+                    <div class="preset-pill" onclick="selectPreset(180, this)">
+                        <div class="title">180 ថ្ងៃ</div>
+                        <div class="desc">6 ខែ (កន្លះឆ្នាំ)</div>
+                    </div>
+                    <div class="preset-pill" onclick="selectPreset(365, this)">
+                        <div class="title">365 ថ្ងៃ</div>
+                        <div class="desc">1 ឆ្នាំពេញ</div>
+                    </div>
+                    <div class="preset-pill" onclick="selectPreset(9999, this)">
+                        <div class="title">👑 Lifetime</div>
+                        <div class="desc">អចិន្ត្រៃយ៍</div>
+                    </div>
+                </div>
+
+                <!-- Custom Days Input -->
+                <div class="input-row" style="margin-top: 10px;">
+                    <input type="number" id="custom-days" class="form-control" placeholder="ឬវាយចំនួនថ្ងៃផ្ទាល់ខ្លួន (ឧទាហរណ៍៖ 45, 100...)" min="1" max="99999" oninput="onCustomDaysChange(this.value)">
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button class="btn-generate" onclick="generateKey()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                ✨ បង្កើត ACTIVATION KEY ឥឡូវនេះ
+            </button>
+
+            <!-- Result Section -->
+            <div id="result-section" class="result-section">
+                <div class="result-box">
+                    <div style="font-size: 12px; font-weight: 700; color: var(--gold-light); margin-bottom: 8px; letter-spacing: 0.5px; text-transform: uppercase;">
+                        🎉 ACTIVATION KEY ត្រូវបានបង្កើតដោយជោគជ័យ:
+                    </div>
+                    <div id="generated-key-text" class="key-display">
+                        SEAKHAY-...
+                    </div>
+                    <div class="key-actions">
+                        <button class="btn-copy" onclick="copyGeneratedKey()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            ចម្លង Key ផ្ញើទៅកាន់អតិថិជន (Copy Key)
+                        </button>
+                    </div>
+
+                    <!-- Meta Details -->
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="label">អតិថិជន:</span>
+                            <span id="meta-client" class="value">User</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">ចំនួនថ្ងៃកំណត់:</span>
+                            <span id="meta-days" class="value gold">31 ថ្ងៃ</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">ចាក់សោម៉ាស៊ីន:</span>
+                            <span id="meta-hwid" class="value">Universal (ALL)</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">កាលបរិច្ឆេទបង្កើត:</span>
+                            <span id="meta-created" class="value">--/--/----</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secret Configuration (Expandable) -->
+            <div class="config-toggle" onclick="toggleConfig()">
+                ⚙️ ការកំណត់ Master Secret Salt (សម្រាប់ Admin កម្រិតខ្ពស់)
+            </div>
+            <div id="config-box" class="config-box">
+                <label class="form-label">
+                    <span>Master Secret Salt (ត្រូវដូចគ្នានឹង File license_manager.py):</span>
+                </label>
+                <input type="text" id="secret-salt" class="form-control" style="font-family: monospace; font-size: 12px;" value="SEAKHAY-TOOL-PRO-LICENSE-SECRET-KEY-2026-SECURE-SALT-99" onchange="saveSecretSalt(this.value)">
+                <div style="font-size: 11px; color: var(--text-dim); margin-top: 6px;">
+                    * មិនបាច់កែប្រែទេ ប្រសិនបើអ្នកមិនបានប្តូរ Secret Key នៅក្នុង Python script។
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: VERIFIER -->
+        <div id="tab-verifier" class="card" style="display: none;">
+            <div class="form-group">
+                <label class="form-label">
+                    <span>🔍 បិទភ្ជាប់ Activation Key ដែលចង់ផ្ទៀងផ្ទាត់:</span>
+                </label>
+                <textarea id="verify-input" class="form-control" rows="3" placeholder="បិទភ្ជាប់ Key ទីនេះ (ឧទាហរណ៍៖ SEAKHAY-eyJjIjoi...-A8F20B...)" style="font-family: monospace; font-size: 13px;"></textarea>
+            </div>
+            <button class="btn-generate" style="margin-top: 0;" onclick="verifyKeyInput()">
+                🔎 ពិនិត្យទិន្នន័យ Key
+            </button>
+
+            <div id="verify-result" style="margin-top: 20px; display: none;"></div>
+        </div>
+
+        <!-- TAB 3: HISTORY -->
+        <div id="tab-history" class="card" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3 style="font-size: 16px; font-weight: 700;">ប្រវត្តិនៃការបង្កើត Key កន្លងមក</h3>
+                <button class="btn-secondary" onclick="clearHistory()" style="padding: 6px 12px; font-size: 11.5px;">🗑️ សម្អាតប្រវត្តិ</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>កាលបរិច្ឆេទ</th>
+                            <th>អតិថិជន</th>
+                            <th>ចំនួនថ្ងៃ</th>
+                            <th>Machine Lock</th>
+                            <th>Key</th>
+                            <th>សកម្មភាព</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toast-text">បានចម្លង Key ទៅ Clipboard រួចរាល់!</span>
+    </div>
+
+    <script>
+        // --- WEBCRYPTO HMAC-SHA256 IMPLEMENTATION (W3C Standard) ---
+        async function hmacSha256(secret, message) {
+            const enc = new TextEncoder();
+            const key = await window.crypto.subtle.importKey(
+                "raw",
+                enc.encode(secret),
+                { name: "HMAC", hash: "SHA-256" },
+                false,
+                ["sign"]
+            );
+            const sigBuf = await window.crypto.subtle.sign(
+                "HMAC",
+                key,
+                enc.encode(message)
+            );
+            const hex = Array.from(new Uint8Array(sigBuf))
+                .map(b => b.toString(16).padStart(2, '0'))
+                .join('')
+                .toUpperCase();
+            return hex;
+        }
+
+        // --- BASE64 URL ENCODING & DECODING ---
+        function base64UrlEncode(str) {
+            const utf8Bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < utf8Bytes.length; i++) {
+                binary += String.fromCharCode(utf8Bytes[i]);
+            }
+            return btoa(binary)
+                .replace(/\+/g, '-')
+                .replace(/\//g, '_')
+                .replace(/=+$/, '');
+        }
+
+        function base64UrlDecode(b64url) {
+            let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4 !== 0) {
+                b64 += '=';
+            }
+            const binary = atob(b64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+        }
+
+        // --- APP STATE ---
+        let currentDays = 31;
+        const DEFAULT_SECRET = "SEAKHAY-TOOL-PRO-LICENSE-SECRET-KEY-2026-SECURE-SALT-99";
+
+        // Load secret from localStorage
+        function getSecretSalt() {
+            return localStorage.getItem('seakhay_secret_salt') || DEFAULT_SECRET;
+        }
+
+        function saveSecretSalt(val) {
+            const clean = val.trim() || DEFAULT_SECRET;
+            localStorage.setItem('seakhay_secret_salt', clean);
+            showToast("Master Secret Salt ត្រូវបានរក្សាទុក!");
+        }
+
+        // Tab Switching
+        function switchTab(tab) {
+            document.getElementById('tab-generator').style.display = tab === 'generator' ? 'block' : 'none';
+            document.getElementById('tab-verifier').style.display = tab === 'verifier' ? 'block' : 'none';
+            document.getElementById('tab-history').style.display = tab === 'history' ? 'block' : 'none';
+
+            document.getElementById('tab-gen-btn').className = 'tab-btn' + (tab === 'generator' ? ' active' : '');
+            document.getElementById('tab-verify-btn').className = 'tab-btn' + (tab === 'verifier' ? ' active' : '');
+            document.getElementById('tab-history-btn').className = 'tab-btn' + (tab === 'history' ? ' active' : '');
+
+            if (tab === 'history') {
+                renderHistory();
+            }
+        }
+
+        // Presets
+        function selectPreset(days, el) {
+            currentDays = parseInt(days);
+            document.querySelectorAll('.preset-pill').forEach(p => p.classList.remove('active'));
+            if (el) el.classList.add('active');
+            document.getElementById('custom-days').value = '';
+            updateDaysLabel();
+        }
+
+        function onCustomDaysChange(val) {
+            const num = parseInt(val);
+            if (!isNaN(num) && num > 0) {
+                currentDays = num;
+                document.querySelectorAll('.preset-pill').forEach(p => p.classList.remove('active'));
+                updateDaysLabel();
+            }
+        }
+
+        function updateDaysLabel() {
+            const lbl = document.getElementById('selected-days-text');
+            if (currentDays >= 9000) {
+                lbl.innerText = "👑 អចិន្ត្រៃយ៍ (Lifetime Pro Access)";
+            } else {
+                lbl.innerText = `${currentDays} ថ្ងៃ (ប្រហែល ${(currentDays / 30).toFixed(1)} ខែ)`;
+            }
+        }
+
+        function setHwidUniversal() {
+            document.getElementById('hwid-input').value = 'ALL';
+            showToast("បានកំណត់អោយប្រើបានគ្រប់ម៉ាស៊ីន (Universal)");
+        }
+
+        function toggleConfig() {
+            const b = document.getElementById('config-box');
+            b.style.display = b.style.display === 'block' ? 'none' : 'block';
+        }
+
+        async function pasteHwidFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text) {
+                    document.getElementById('hwid-input').value = text.trim().toUpperCase();
+                    showToast("📋 បាន Paste Device ID!");
+                }
+            } catch (err) {
+                showToast("សូមចុច Ctrl+V លើប្រអប់ដើម្បី Paste");
+            }
+        }
+
+        // KEY GENERATOR LOGIC
+        async function generateKey() {
+            const clientName = document.getElementById('client-name').value.trim() || 'User';
+            let hwid = document.getElementById('hwid-input').value.trim().toUpperCase();
+
+            // Strict 1 Device 1 Key validation
+            if (!hwid || hwid.length < 8) {
+                showToast("⚠️ សូមបញ្ចូល Device ID របស់ User ជាមុនសិន! (Key ១ អាចប្រើបានតែ ១ Device)");
+                document.getElementById('hwid-input').focus();
+                return;
+            }
+
+            const days = currentDays;
+            const secret = getSecretSalt();
+
+            // Random 4-byte hex nonce
+            const nonce = Math.floor(Math.random() * 0xFFFFFFFF).toString(16).toUpperCase().padStart(8, '0');
+            const timestamp = Math.floor(Date.now() / 1000);
+
+            // Deterministic JSON object (Keys ordered alphabetically: c, d, h, n, t, v)
+            const payloadObj = {
+                c: clientName,
+                d: days,
+                h: hwid,
+                n: nonce,
+                t: timestamp,
+                v: 1
+            };
+
+            const payloadJson = JSON.stringify(payloadObj);
+            const payloadB64 = base64UrlEncode(payloadJson);
+
+            // HMAC-SHA256 signature
+            const fullSig = (await hmacSha256(secret, payloadB64)).toUpperCase();
+            const sig16 = fullSig.substring(0, 16);
+
+            const finalKey = `SEAKHAY-${payloadB64}-${sig16}`;
+
+            // Show Result
+            document.getElementById('generated-key-text').innerText = finalKey;
+            document.getElementById('meta-client').innerText = clientName;
+            document.getElementById('meta-days').innerText = days >= 9000 ? "👑 អចិន្ត្រៃយ៍ (Lifetime)" : `${days} ថ្ងៃ`;
+            document.getElementById('meta-hwid').innerText = hwid === 'ALL' ? '🌐 Universal (គ្រប់ម៉ាស៊ីន)' : hwid;
+            document.getElementById('meta-created').innerText = new Date().toLocaleString('km-KH');
+
+            const resSec = document.getElementById('result-section');
+            resSec.style.display = 'block';
+            resSec.scrollIntoView({ behavior: 'smooth' });
+
+            // Save to History
+            saveToHistory({
+                date: new Date().toLocaleDateString('km-KH') + ' ' + new Date().toLocaleTimeString('km-KH', {hour: '2-digit', minute:'2-digit'}),
+                client: clientName,
+                days: days,
+                hwid: hwid,
+                key: finalKey
+            });
+
+            showToast("✨ Key ត្រូវបានបង្កើតដោយជោគជ័យ!");
+        }
+
+        function copyGeneratedKey() {
+            const keyText = document.getElementById('generated-key-text').innerText.trim();
+            navigator.clipboard.writeText(keyText).then(() => {
+                showToast("📋 បានចម្លង Key ទៅកាន់ Clipboard រួចរាល់!");
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = keyText;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast("📋 បានចម្លង Key!");
+            });
+        }
+
+        // VERIFIER LOGIC
+        async function verifyKeyInput() {
+            const rawKey = document.getElementById('verify-input').value.trim();
+            const resDiv = document.getElementById('verify-result');
+            resDiv.style.display = 'block';
+
+            if (!rawKey.startsWith("SEAKHAY-")) {
+                resDiv.innerHTML = `
+                    <div style="background: rgba(239, 68, 68, 0.2); border: 1px solid var(--accent-red); padding: 16px; border-radius: 12px; color: var(--accent-red);">
+                        ❌ <strong>Key មិនត្រឹមត្រូវ:</strong> ទម្រង់ Key ត្រូវតែផ្តើមដោយ "SEAKHAY-"
+                    </div>
+                `;
+                return;
+            }
+
+            const body = rawKey.substring(8);
+            const lastDash = body.lastIndexOf("-");
+            if (lastDash === -1) {
+                resDiv.innerHTML = `
+                    <div style="background: rgba(239, 68, 68, 0.2); border: 1px solid var(--accent-red); padding: 16px; border-radius: 12px; color: var(--accent-red);">
+                        ❌ <strong>Key មិនត្រឹមត្រូវ:</strong> រចនាសម្ព័ន្ធ Key ខ្វះ Signature
+                    </div>
+                `;
+                return;
+            }
+
+            const payloadB64 = body.substring(0, lastDash);
+            const sig = body.substring(lastDash + 1).toUpperCase();
+            const secret = getSecretSalt();
+
+            const expectedSig = (await hmacSha256(secret, payloadB64)).toUpperCase().substring(0, 16);
+            if (sig !== expectedSig) {
+                resDiv.innerHTML = `
+                    <div style="background: rgba(239, 68, 68, 0.2); border: 1px solid var(--accent-red); padding: 16px; border-radius: 12px; color: var(--accent-red);">
+                        ❌ <strong>Key ក្លែងក្លាយ ឬខុស Signature:</strong> Key នេះមិនត្រូវបានបង្កើតឡើងដោយ Secret Salt របស់អ្នកឡើយ!
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const dataJson = base64UrlDecode(payloadB64);
+                const data = JSON.parse(dataJson);
+                const createdDate = new Date(data.t * 1000).toLocaleString('km-KH');
+
+                resDiv.innerHTML = `
+                    <div style="background: rgba(16, 185, 129, 0.15); border: 1.5px solid var(--accent-green); padding: 20px; border-radius: 14px;">
+                        <div style="display: flex; align-items: center; gap: 8px; color: var(--accent-green); font-size: 16px; font-weight: 700; margin-bottom: 12px;">
+                            ✓ KEY ត្រឹមត្រូវ 100% (VALID KEY)
+                        </div>
+                        <div class="meta-grid">
+                            <div class="meta-item">
+                                <span class="label">អតិថិជន:</span>
+                                <span class="value">${data.c || 'User'}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">រយៈពេលកំណត់:</span>
+                                <span class="value gold">${data.d >= 9000 ? "👑 អចិន្ត្រៃយ៍" : data.d + " ថ្ងៃ"}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">Machine Lock:</span>
+                                <span class="value">${data.h === 'ALL' ? '🌐 Universal (គ្រប់ម៉ាស៊ីន)' : data.h}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">កាលបរិច្ឆេទបង្កើត:</span>
+                                <span class="value">${createdDate}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">Key Version:</span>
+                                <span class="value">v${data.v || 1}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="label">Unique Nonce:</span>
+                                <span class="value" style="font-family: monospace;">${data.n}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                resDiv.innerHTML = `
+                    <div style="background: rgba(239, 68, 68, 0.2); border: 1px solid var(--accent-red); padding: 16px; border-radius: 12px; color: var(--accent-red);">
+                        ❌ <strong>មិនអាចអានទិន្នន័យ Key បាន:</strong> ${err.message}
+                    </div>
+                `;
+            }
+        }
+
+        // HISTORY STORAGE
+        function getHistory() {
+            try {
+                return JSON.parse(localStorage.getItem('seakhay_keys_history')) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveToHistory(item) {
+            const hist = getHistory();
+            hist.unshift(item);
+            if (hist.length > 50) hist.pop(); // Keep last 50
+            localStorage.setItem('seakhay_keys_history', JSON.stringify(hist));
+        }
+
+        function clearHistory() {
+            if (confirm("តើអ្នកពិតជាចង់សម្អាតប្រវត្តិបង្កើត Key ទាំងអស់មែនទេ?")) {
+                localStorage.removeItem('seakhay_keys_history');
+                renderHistory();
+                showToast("បានសម្អាតប្រវត្តិរួចរាល់");
+            }
+        }
+
+        function renderHistory() {
+            const tbody = document.getElementById('history-tbody');
+            const hist = getHistory();
+            if (hist.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-dim); padding: 24px;">មិនទាន់មានប្រវត្តិបង្កើត Key នៅឡើយទេ</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = hist.map((item, idx) => `
+                <tr>
+                    <td>${item.date}</td>
+                    <td><strong>${item.client}</strong></td>
+                    <td style="color: var(--gold-light); font-weight: 700;">${item.days >= 9000 ? "👑 Lifetime" : item.days + " ថ្ងៃ"}</td>
+                    <td style="font-family: monospace; font-size: 11.5px;">${item.hwid === 'ALL' ? '🌐 Universal' : item.hwid}</td>
+                    <td style="font-family: monospace; font-size: 11px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.key}</td>
+                    <td>
+                        <button class="btn-mini-copy" onclick="copyText('${item.key}')">📋 Copy</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function copyText(txt) {
+            navigator.clipboard.writeText(txt).then(() => {
+                showToast("📋 បានចម្លង Key!");
+            });
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = msg;
+            t.classList.add('show');
+            setTimeout(() => {
+                t.classList.remove('show');
+            }, 2500);
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedSecret = localStorage.getItem('seakhay_secret_salt');
+            if (savedSecret) {
+                document.getElementById('secret-salt').value = savedSecret;
+            }
+            updateDaysLabel();
+        });
+    </script>
+</body>
+</html>
